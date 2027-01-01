@@ -267,6 +267,9 @@ modules:
         config-opts:
           - --enable-threads
           - --enable-shared
+          # Tcl 9 appends its script library to libtcl9.0.so as a zip archive, which
+          # strip removes. Install the scripts as regular files instead.
+          - --disable-zipfs
         post-install:
           - chmod 755 /app/lib/libtcl*.so
         sources:
@@ -281,6 +284,8 @@ modules:
       - name: tk
         buildsystem: autotools
         subdir: unix
+        config-opts:
+          - --disable-zipfs # same as tcl
         post-install:
           - chmod +w ${FLATPAK_DEST}/lib/libtcl9tk*.so
           - ln -sf /app/bin/wish9.0 /app/bin/wish
